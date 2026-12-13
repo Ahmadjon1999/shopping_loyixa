@@ -134,6 +134,9 @@ def prod_detail(request, product_id):
   product = get_object_or_404(Product, id=product_id)
 
   if request.method == "POST":
+    if not request.user.is_authenticated:
+      messages.error(request, "Avval tizimga kiring")
+      return redirect("login")
     try:
       quantity = int(request.POST.get("quantity", 1))
     except ValueError:
